@@ -1,0 +1,124 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font: 'Space Grotesk', sans-serif;
+  --black: #0a0a0a;
+  --gray: #999;
+  --line: #e0e0e0;
+}
+
+html, body {
+  font-family: var(--font);
+  color: var(--black);
+  background: #fff;
+  min-height: 100vh;
+}
+
+/* ── NAV ── */
+.detail-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 40px;
+  border-bottom: 0.5px solid var(--line);
+}
+
+.back-btn {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--black);
+  text-decoration: none;
+  font-weight: 400;
+  transition: opacity 0.2s;
+}
+
+.back-btn:hover { opacity: 0.5; }
+
+.nav-brand {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--gray);
+  font-weight: 300;
+}
+
+/* ── LAYOUT ── */
+.detail-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 73px);
+}
+
+/* ── VISUAL (izquierda) ── */
+.detail-visual {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#detail-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Mostrar todos los elementos del SVG sin animación */
+#detail-svg * {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ── TEXTO (derecha) ── */
+.detail-text {
+  padding: 60px 56px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 560px;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.detail-num {
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: var(--gray);
+  font-weight: 300;
+  white-space: nowrap;
+}
+
+.detail-divider {
+  flex: 1;
+  height: 0.5px;
+  background: var(--line);
+}
+
+.detail-title {
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  margin-bottom: 28px;
+  line-height: 1.2;
+}
+
+.detail-body {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: #444;
+  max-width: 420px;
+}
+
+@media (max-width: 768px) {
+  .detail-main { grid-template-columns: 1fr; }
+  .detail-visual { position: relative; height: 50vw; min-height: 240px; }
+  .detail-text { padding: 40px 24px 60px; }
+}
